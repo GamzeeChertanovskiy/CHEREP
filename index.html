@@ -1,0 +1,599 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ЧЕREП — Каталог утилит и сборок</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <script>
+    (function () {
+      const saved = localStorage.getItem('cherep-theme') || 'system';
+      const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+      const effective = saved === 'system' ? (prefersDark ? 'dark' : 'light') : saved;
+      document.documentElement.setAttribute('data-theme', effective);
+      document.documentElement.setAttribute('data-theme-mode', saved);
+    })();
+  </script>
+
+  <style>
+    :root {
+      --paper: #f4f5f6;
+      --surface: #ffffff;
+      --surface-alt: #eceef0;
+      --ink: #0d0e10;
+      --ink-muted: #4b5058;
+      --ink-dim: #737a84;
+      --line: #d4d8dd;
+      --line-strong: #111315;
+      --accent: #0d0e10;
+      --accent-contrast: #ffffff;
+      --ok: #157347;
+      --ok-bg: rgba(21, 115, 71, 0.10);
+      --warn: #9a5b00;
+      --warn-bg: rgba(154, 91, 0, 0.11);
+      --err: #b42318;
+      --err-bg: rgba(180, 35, 24, 0.10);
+      --pill-bg: #e5e7eb;
+      --pill-active: #0d0e10;
+      --pill-active-fg: #ffffff;
+      --row-hover: #f0f2f4;
+    }
+
+    @media (prefers-color-scheme: dark) {
+      :root[data-theme-mode="system"] {
+        --paper: #0e1013;
+        --surface: #15181c;
+        --surface-alt: #1c2026;
+        --ink: #f2f4f7;
+        --ink-muted: #a6aeb9;
+        --ink-dim: #727b87;
+        --line: #282d35;
+        --line-strong: #e5e7eb;
+        --accent: #f2f4f7;
+        --accent-contrast: #0e1013;
+        --ok: #38c172;
+        --ok-bg: rgba(56, 193, 114, 0.14);
+        --warn: #f0b429;
+        --warn-bg: rgba(240, 180, 41, 0.14);
+        --err: #f97066;
+        --err-bg: rgba(249, 112, 102, 0.14);
+        --pill-bg: #20242b;
+        --pill-active: #f2f4f7;
+        --pill-active-fg: #0e1013;
+        --row-hover: #1a1e24;
+      }
+    }
+
+    :root[data-theme="dark"] {
+      --paper: #0e1013;
+      --surface: #15181c;
+      --surface-alt: #1c2026;
+      --ink: #f2f4f7;
+      --ink-muted: #a6aeb9;
+      --ink-dim: #727b87;
+      --line: #282d35;
+      --line-strong: #e5e7eb;
+      --accent: #f2f4f7;
+      --accent-contrast: #0e1013;
+      --ok: #38c172;
+      --ok-bg: rgba(56, 193, 114, 0.14);
+      --warn: #f0b429;
+      --warn-bg: rgba(240, 180, 41, 0.14);
+      --err: #f97066;
+      --err-bg: rgba(249, 112, 102, 0.14);
+      --pill-bg: #20242b;
+      --pill-active: #f2f4f7;
+      --pill-active-fg: #0e1013;
+      --row-hover: #1a1e24;
+    }
+
+    * { box-sizing: border-box; }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      background: var(--paper);
+      color: var(--ink);
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      -webkit-font-smoothing: antialiased;
+      transition: background-color 0.2s ease, color 0.2s ease;
+    }
+
+    .mono {
+      font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .wordmark {
+      font-weight: 900;
+      letter-spacing: -0.055em;
+      text-transform: uppercase;
+      line-height: 0.92;
+      transform: scaleY(1.08);
+      transform-origin: left center;
+    }
+
+    .hairline { border-color: var(--line); }
+    .hairline-strong { border-color: var(--line-strong); }
+
+    .catalog-card {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 6px;
+    }
+
+    .mode-group {
+      display: inline-flex;
+      border: 1px solid var(--line);
+      border-radius: 4px;
+      background: var(--surface-alt);
+      padding: 2px;
+      gap: 2px;
+    }
+
+    .mode-btn {
+      padding: 4px 9px;
+      font-size: 11px;
+      font-weight: 600;
+      border-radius: 3px;
+      color: var(--ink-muted);
+      cursor: pointer;
+      transition: background-color 0.15s ease, color 0.15s ease;
+    }
+
+    .mode-btn.active {
+      background: var(--pill-active);
+      color: var(--pill-active-fg);
+    }
+
+    .cat-tab {
+      padding: 6px 12px;
+      font-size: 12px;
+      font-weight: 600;
+      border: 1px solid var(--line);
+      border-radius: 4px;
+      background: var(--surface);
+      color: var(--ink-muted);
+      cursor: pointer;
+      transition: all 0.14s ease;
+    }
+
+    .cat-tab:hover {
+      border-color: var(--line-strong);
+      color: var(--ink);
+    }
+
+    .cat-tab.active {
+      background: var(--accent);
+      color: var(--accent-contrast);
+      border-color: var(--accent);
+    }
+
+    .pkg-row:hover {
+      background: var(--row-hover);
+    }
+
+    .toast-bar {
+      position: fixed;
+      right: 18px;
+      bottom: 18px;
+      z-index: 80;
+      background: var(--accent);
+      color: var(--accent-contrast);
+      border: 1px solid var(--line-strong);
+      border-radius: 4px;
+      padding: 10px 14px;
+      font-size: 12px;
+      font-weight: 600;
+      transform: translateY(14px);
+      opacity: 0;
+      pointer-events: none;
+      transition: all 0.2s ease;
+    }
+
+    .toast-bar.show {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col">
+
+  <div class="border-b px-4 py-2 text-[11px] hairline" style="background: var(--surface-alt); color: var(--ink-muted);">
+    <div class="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-2">
+      <div class="flex items-center gap-2 mono">
+        <span class="inline-block h-2 w-2 rounded-full" style="background: var(--ok);"></span>
+        <span>ЧЕREП // INDEX</span>
+        <span class="opacity-40">//</span>
+        <span>Утилиты</span>
+      </div>
+      <div class="mono text-[11px]" style="color: var(--ink-dim);">
+        ARCHIVE &amp; MIRROR
+      </div>
+    </div>
+  </div>
+
+  <header class="sticky top-0 z-40 border-b hairline" style="background: var(--surface);">
+    <div class="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-4 px-4 py-3.5 sm:px-6">
+      <a href="#" class="flex items-center gap-3 group">
+        <svg class="h-9 w-9 shrink-0" viewBox="0 0 40 40" fill="none" aria-hidden="true">
+          <rect x="1" y="1" width="38" height="38" rx="4" stroke="var(--line-strong)" stroke-width="1.5" fill="var(--paper)" />
+          <path d="M20 7C13.2 7 8.5 11.4 8.5 17.6C8.5 21.8 10.7 24.8 13.4 26.5V32.5H26.6V26.5C29.3 24.8 31.5 21.8 31.5 17.6C31.5 11.4 26.8 7 20 7Z" fill="var(--ink)" />
+          <rect x="12.5" y="16" width="5.5" height="5.5" rx="1" fill="var(--paper)" />
+          <rect x="22" y="16" width="5.5" height="5.5" rx="1" fill="var(--paper)" />
+          <path d="M20 22.5L18 26H22L20 22.5Z" fill="var(--paper)" />
+          <line x1="16" y1="28.5" x2="16" y2="32.5" stroke="var(--paper)" stroke-width="1.6" />
+          <line x1="20" y1="28.5" x2="20" y2="32.5" stroke="var(--paper)" stroke-width="1.6" />
+          <line x1="24" y1="28.5" x2="24" y2="32.5" stroke="var(--paper)" stroke-width="1.6" />
+        </svg>
+        <div>
+          <div class="wordmark text-2xl sm:text-3xl">ЧЕREП</div>
+          <div class="mono text-[10px] tracking-widest uppercase" style="color: var(--ink-dim);">Утилиты</div>
+        </div>
+      </a>
+
+      <nav class="hidden items-center gap-5 text-xs font-semibold md:flex" style="color: var(--ink-muted);">
+        <a href="#catalog" class="hover:opacity-100 transition" style="color: inherit;">Каталог</a>
+        <a href="#checksums" class="hover:opacity-100 transition" style="color: inherit;">SHA256</a>
+        <a href="#probes" class="hover:opacity-100 transition" style="color: inherit;">Проверка ссылок</a>
+      </nav>
+
+      <div class="mode-group" role="group" aria-label="Тема интерфейса">
+        <button class="mode-btn" data-theme-mode="system">Auto</button>
+        <button class="mode-btn" data-theme-mode="light">Light</button>
+        <button class="mode-btn" data-theme-mode="dark">Dark</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="flex-1">
+    <section class="border-b hairline px-4 py-8 sm:px-6" style="background: var(--paper);">
+      <div class="mx-auto grid max-w-6xl grid-cols-1 gap-6 lg:grid-cols-12 lg:items-center">
+        <div class="lg:col-span-7">
+          <div class="mono mb-2 text-xs font-semibold uppercase tracking-wider" style="color: var(--ink-dim);">
+            Утилиты
+          </div>
+          <h1 class="text-2xl sm:text-4xl font-extrabold tracking-tight leading-tight">
+            Репозиторий утилит и сборок.
+          </h1>
+          <p class="mt-2.5 max-w-2xl text-sm leading-relaxed" style="color: var(--ink-muted);">
+            Пакеты сохранений, конфиги и ссылки по сериям.
+          </p>
+        </div>
+
+        <div class="catalog-card p-4 lg:col-span-5">
+          <div class="mb-2 flex items-center justify-between gap-2">
+            <label for="letterSearch" class="mono text-[11px] font-bold uppercase tracking-wider">
+              Поиск
+            </label>
+            <span id="letterRuleBadge" class="mono rounded px-2 py-0.5 text-[10px] font-semibold" style="background: var(--surface-alt); color: var(--ink-muted);">
+              0
+            </span>
+          </div>
+          <form id="searchForm" class="flex items-center gap-2">
+            <input
+              id="letterSearch"
+              type="text"
+              maxlength="64"
+              placeholder="Поиск..."
+              class="w-full rounded border px-3 py-2 text-xs mono outline-none transition"
+              style="background: var(--paper); border-color: var(--line-strong); color: var(--ink);"
+            />
+            <button id="searchSubmitBtn" type="submit" class="rounded border px-3 py-2 text-xs mono font-bold cursor-pointer" style="background: var(--accent); color: var(--accent-contrast); border-color: var(--line-strong);">
+              Поиск
+            </button>
+            <button id="clearLetterBtn" type="button" class="rounded border px-2.5 py-2 text-xs mono font-semibold cursor-pointer hairline" style="background: var(--surface-alt);">
+              Сброс
+            </button>
+          </form>
+        </div>
+      </div>
+    </section>
+
+    <section id="catalog" class="mx-auto max-w-6xl px-4 py-8 sm:px-6">
+      <div class="mb-4 flex flex-wrap items-center justify-between gap-3">
+        <div class="flex flex-wrap gap-1.5" id="categoryTabs">
+          <button class="cat-tab active" data-cat="all">Все <span class="mono opacity-70" data-count="all">0</span></button>
+          <button class="cat-tab" data-cat="ssb1">1 ССБ1 <span class="mono opacity-70" data-count="ssb1">0</span></button>
+          <button class="cat-tab" data-cat="ssb2">2 ССБ2 <span class="mono opacity-70" data-count="ssb2">0</span></button>
+          <button class="cat-tab" data-cat="ssb3">3 ССБ3 <span class="mono opacity-70" data-count="ssb3">0</span></button>
+        </div>
+
+        <div class="mono text-xs" style="color: var(--ink-dim);">
+          Показано: <strong id="shownCount" style="color: var(--ink);">0</strong> / <span id="totalCount">0</span>
+        </div>
+      </div>
+
+      <div class="catalog-card overflow-x-auto">
+        <table class="w-full border-collapse text-left text-xs">
+          <thead>
+            <tr class="border-b hairline mono text-[10px] uppercase tracking-wider" style="background: var(--surface-alt); color: var(--ink-dim);">
+              <th class="px-4 py-2.5">Название</th>
+              <th class="px-4 py-2.5">Ветка</th>
+              <th class="px-4 py-2.5">Версия</th>
+              <th class="px-4 py-2.5">Описание</th>
+              <th class="px-4 py-2.5">URL</th>
+              <th class="px-4 py-2.5 text-right">Действия</th>
+            </tr>
+          </thead>
+          <tbody id="catalogBody" class="divide-y hairline">
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section id="checksums" class="mx-auto max-w-6xl px-4 pb-8 sm:px-6">
+      <div class="catalog-card p-5">
+        <div class="mb-3 flex flex-wrap items-center justify-between gap-2 border-b pb-2.5 hairline">
+          <h2 class="mono text-xs font-bold uppercase tracking-wider">Контрольные суммы (SHA256)</h2>
+          <span class="mono text-[10px]" style="color: var(--ink-dim);">Кликни для копирования</span>
+        </div>
+        <div id="checksumGrid" class="grid grid-cols-1 gap-2.5 md:grid-cols-2">
+        </div>
+      </div>
+    </section>
+
+    <section id="probes" class="mx-auto max-w-6xl px-4 pb-12 sm:px-6">
+      <div class="catalog-card p-5">
+        <div class="mb-3 flex flex-wrap items-center justify-between gap-3 border-b pb-3 hairline">
+          <div>
+            <h2 class="mono text-xs font-bold uppercase tracking-wider">Проверка доступности и задержки ссылок</h2>
+          </div>
+          <button id="runProbesBtn" type="button" class="rounded border px-3.5 py-2 text-xs mono font-bold cursor-pointer transition" style="background: var(--accent); color: var(--accent-contrast); border-color: var(--line-strong);">
+            Проверить все ссылки
+          </button>
+        </div>
+
+        <div id="probeList" class="divide-y hairline mono text-xs">
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="border-t px-4 py-5 text-xs mono hairline" style="background: var(--surface); color: var(--ink-dim);">
+    <div class="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-2">
+      <span>ЧЕREП // SINGLE-FILE CATALOG</span>
+      <span id="footerThemeLabel">THEME: AUTO</span>
+    </div>
+  </footer>
+
+  <div id="toast" class="toast-bar mono"></div>
+
+  <script>
+    const FALLBACK_ENTRIES = [
+      {
+        id: 'ssb1-pso',
+        name: 'pso',
+        cat: 'ssb1',
+        branch: '1 ССБ1',
+        ver: 'test',
+        desc: 'Тестовая запись для 1 ССБ1',
+        url: 'https://github.com',
+        sha256: 'e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855'
+      },
+      {
+        id: 'ssb3-gitlab-test',
+        name: 'gitlab-test',
+        cat: 'ssb3',
+        branch: '3 ССБ3',
+        ver: 'test',
+        desc: 'Тестовая запись для 3 ССБ3',
+        url: 'https://gitlab.com',
+        sha256: 'e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855'
+      }
+    ];
+
+    let ENTRIES = [...FALLBACK_ENTRIES];
+    let activeCat = 'all';
+    let appliedQuery = '';
+    const probeResults = new Map();
+
+    let toastTimer;
+    function notify(msg) {
+      const el = document.getElementById('toast');
+      el.textContent = msg;
+      el.classList.add('show');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => el.classList.remove('show'), 2100);
+    }
+
+    function copyText(text, label = 'СКОПИРОВАНО') {
+      const ta = document.createElement('textarea');
+      ta.value = text;
+      ta.style.position = 'fixed';
+      ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      ta.select();
+      try {
+        document.execCommand('copy');
+        notify(label);
+      } catch {
+        notify('ОШИБКА КОПИРОВАНИЯ');
+      }
+      document.body.removeChild(ta);
+    }
+
+    function matchesLetterRule(entry, rawQuery) {
+      const q = rawQuery.trim().toLowerCase();
+      if (!q) return true;
+      const haystack = `${entry.name} ${entry.branch} ${entry.desc} ${entry.url}`.toLowerCase();
+      return haystack.includes(q);
+    }
+
+    function updateCounts() {
+      const counts = { all: ENTRIES.length, ssb1: 0, ssb2: 0, ssb3: 0 };
+      for (const e of ENTRIES) {
+        if (counts[e.cat] !== undefined) counts[e.cat]++;
+      }
+      document.querySelectorAll('[data-count]').forEach(el => {
+        const key = el.getAttribute('data-count');
+        el.textContent = String(counts[key] ?? 0);
+      });
+    }
+
+    function renderCatalog() {
+      updateCounts();
+      const filtered = ENTRIES.filter(e => {
+        const catOk = activeCat === 'all' || e.cat === activeCat;
+        return catOk && matchesLetterRule(e, appliedQuery);
+      });
+
+      document.getElementById('shownCount').textContent = String(filtered.length);
+      document.getElementById('totalCount').textContent = String(ENTRIES.length);
+      document.getElementById('letterRuleBadge').textContent = appliedQuery ? `"${appliedQuery}"` : '0';
+
+      const catalogBody = document.getElementById('catalogBody');
+      if (!filtered.length) {
+        catalogBody.innerHTML = `<tr><td colspan="6" class="px-4 py-8 text-center mono" style="color: var(--ink-dim);">ПУСТО</td></tr>`;
+        return;
+      }
+
+      catalogBody.innerHTML = filtered.map(e => `
+        <tr class="pkg-row transition-colors">
+          <td class="px-4 py-3 font-bold mono whitespace-nowrap">${e.name}</td>
+          <td class="px-4 py-3 mono text-[11px] whitespace-nowrap" style="color: var(--ink-dim);">${e.branch}</td>
+          <td class="px-4 py-3 mono text-[11px] whitespace-nowrap" style="color: var(--ink-muted);">${e.ver}</td>
+          <td class="px-4 py-3 min-w-[220px]" style="color: var(--ink-muted);">${e.desc}</td>
+          <td class="px-4 py-3 mono text-[11px] max-w-[210px] truncate">
+            <a href="${e.url}" target="_blank" rel="noopener noreferrer" class="underline hover:opacity-75">${e.url}</a>
+          </td>
+          <td class="px-4 py-3 text-right whitespace-nowrap space-x-1.5">
+            <button type="button" class="copy-url rounded border px-2 py-1 mono text-[11px] font-semibold cursor-pointer" data-url="${e.url}" style="border-color: var(--line-strong); background: var(--paper);">url</button>
+            <button type="button" class="copy-sha rounded border px-2 py-1 mono text-[11px] font-semibold cursor-pointer" data-sha="${e.sha256}" style="border-color: var(--line); background: var(--surface-alt);">sha256</button>
+          </td>
+        </tr>
+      `).join('');
+
+      catalogBody.querySelectorAll('.copy-url').forEach(btn => {
+        btn.addEventListener('click', () => copyText(btn.dataset.url, 'ССЫЛКА СКОПИРОВАНА'));
+      });
+      catalogBody.querySelectorAll('.copy-sha').forEach(btn => {
+        btn.addEventListener('click', () => copyText(btn.dataset.sha, 'SHA256 СКОПИРОВАН'));
+      });
+    }
+
+    function renderChecksums() {
+      const checksumGrid = document.getElementById('checksumGrid');
+      checksumGrid.innerHTML = ENTRIES.map(e => `
+        <button type="button" data-sha="${e.sha256}" class="sha-card flex flex-col gap-1 rounded border p-3 text-left transition cursor-pointer hairline" style="background: var(--paper);">
+          <div class="flex items-center justify-between gap-2 mono text-[11px] font-bold">
+            <span>${e.name}</span>
+            <span style="color: var(--ink-dim);">${e.branch}</span>
+          </div>
+          <div class="mono text-[10px] break-all" style="color: var(--ink-muted);">${e.sha256}</div>
+        </button>
+      `).join('');
+
+      checksumGrid.querySelectorAll('.sha-card').forEach(card => {
+        card.addEventListener('click', () => copyText(card.dataset.sha, 'SHA256 СКОПИРОВАН'));
+      });
+    }
+
+    function renderProbes() {
+      const probeList = document.getElementById('probeList');
+      probeList.innerHTML = ENTRIES.map(e => {
+        const res = probeResults.get(e.id);
+        let badge = `<span style="color: var(--ink-dim);">PENDING</span>`;
+        if (res) {
+          const color = res.ok ? 'var(--ok)' : 'var(--err)';
+          badge = `<span style="color: ${color};">${res.label}</span>`;
+        }
+        return `
+          <div class="flex flex-wrap items-center justify-between gap-2 py-2.5">
+            <div class="min-w-0">
+              <span class="font-bold">${e.name}</span>
+              <span class="opacity-40 mx-1.5">//</span>
+              <span class="text-[11px]" style="color: var(--ink-muted);">${e.url}</span>
+            </div>
+            <div class="text-[11px] font-semibold">${badge}</div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    async function probeOne(entry) {
+      probeResults.set(entry.id, { ok: false, label: 'CHECKING...' });
+      renderProbes();
+
+      const controller = new AbortController();
+      const timer = setTimeout(() => controller.abort(), 5000);
+      const t0 = performance.now();
+      try {
+        await fetch(entry.url, { mode: 'no-cors', cache: 'no-store', signal: controller.signal });
+        const ms = Math.round(performance.now() - t0);
+        probeResults.set(entry.id, { ok: true, label: `OPAQUE ${ms}ms` });
+      } catch {
+        const ms = Math.round(performance.now() - t0);
+        probeResults.set(entry.id, { ok: false, label: `ERR/TIMEOUT ${ms}ms` });
+      } finally {
+        clearTimeout(timer);
+        renderProbes();
+      }
+    }
+
+    async function runAllProbes() {
+      await Promise.all(ENTRIES.map(probeOne));
+      notify('ПРОВЕРКА ЗАВЕРШЕНА');
+    }
+
+    async function loadEntries() {
+      try {
+        const res = await fetch('./entries.json', { cache: 'no-store' });
+        if (!res.ok) throw new Error('HTTP ' + res.status);
+        const data = await res.json();
+        if (Array.isArray(data)) {
+          ENTRIES = data;
+        }
+      } catch {
+        ENTRIES = [...FALLBACK_ENTRIES];
+      }
+      renderCatalog();
+      renderChecksums();
+      renderProbes();
+    }
+
+    document.getElementById('searchForm').addEventListener('submit', e => {
+      e.preventDefault();
+      appliedQuery = document.getElementById('letterSearch').value;
+      renderCatalog();
+    });
+
+    document.getElementById('clearLetterBtn').addEventListener('click', () => {
+      document.getElementById('letterSearch').value = '';
+      appliedQuery = '';
+      renderCatalog();
+    });
+
+    document.querySelectorAll('#categoryTabs .cat-tab').forEach(btn => {
+      btn.addEventListener('click', () => {
+        activeCat = btn.dataset.cat;
+        document.querySelectorAll('#categoryTabs .cat-tab').forEach(b => b.classList.toggle('active', b === btn));
+        renderCatalog();
+      });
+    });
+
+    document.getElementById('runProbesBtn').addEventListener('click', runAllProbes);
+
+    function applyThemeMode(mode) {
+      localStorage.setItem('cherep-theme', mode);
+      const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+      const effective = mode === 'system' ? (prefersDark ? 'dark' : 'light') : mode;
+      document.documentElement.setAttribute('data-theme', effective);
+      document.documentElement.setAttribute('data-theme-mode', mode);
+      document.querySelectorAll('.mode-btn').forEach(b => b.classList.toggle('active', b.dataset.themeMode === mode));
+      document.getElementById('footerThemeLabel').textContent = `THEME: ${mode.toUpperCase()}`;
+    }
+
+    document.querySelectorAll('.mode-btn').forEach(btn => {
+      btn.addEventListener('click', () => applyThemeMode(btn.dataset.themeMode));
+    });
+
+    applyThemeMode(localStorage.getItem('cherep-theme') || 'system');
+    loadEntries();
+  </script>
+</body>
+</html>
