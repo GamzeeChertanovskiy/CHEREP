@@ -1,22 +1,12 @@
 [
   {
     "id": "1",
-    "name": "cherepunch",
+    "name": "чеrep",
     "cat": "ssb1",
-    "branch": "1 ССБ1",
-    "ver": "test22",
+    "branch": "channel",
+    "ver": "0",
     "desc": "Test link lol",
-    "url": "https://github.com",
-    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
-  },
-  {
-    "id": "2",
-    "name": "cherepunch2",
-    "cat": "ssb2",
-    "branch": "2 ССБ2",
-    "ver": "test228",
-    "desc": "Test link lol",
-    "url": "https://github.com",
+    "url": "https://gamzeechertanovskiy.github.io/CHEREP/",
     "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
   }
 ]
