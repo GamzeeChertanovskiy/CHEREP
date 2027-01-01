@@ -1,12 +1,35 @@
 [
   {
-    "id": "1",
-    "name": "чеrep",
-    "cat": "ssb1",
-    "branch": "channel",
-    "ver": "0",
-    "desc": "Test link lol",
-    "url": "https://gamzeechertanovskiy.github.io/CHEREP/",
-    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    "id": "telegram, cheat",
+    "name": "OctoHook v2",
+    "cat": "ssb2",
+    "branch": "By OctoHook",
+    "ver": "2.0",
+    "desc": "Добавлен premium/free.флай и фикс некоторых функций команда /setnick позволяет менять ник прямо в игре device и device id spoofer",
+    "url": "https://t.me/octohookv2/367",
+    "img": "https://i.postimg.cc/K8CcM9D8/photo-2026-12-27-19-09-15.jpg, https://i.postimg.cc/jj1CqxLL/photo-2026-12-27-18-01-30.jpg, https://i.postimg.cc/k4tGB0bq/photo-2026-12-28-16-44-52.jpg",
+    "updated": "2027-01-01 12:00"
+  },
+  {
+    "id": "telegram, cheat",
+    "name": "Polar Patcher V7",
+    "cat": "ssb2",
+    "branch": "By BombHacker",
+    "ver": "V7",
+    "desc": "",
+    "url": "https://t.me/PolarPatcherHelp/9076/546585",
+    "img": "https://i.postimg.cc/sxFsB1Y0/videoframe-198633.png",
+    "updated": "2027-01-01 15:15"
+  },
+  {
+    "id": "cheat",
+    "name": "Bomist MENU",
+    "cat": "ssb2",
+    "branch": "By mist",
+    "ver": "1",
+    "desc": "Многофункциональный, свежий чит для SSB2 1.9.66, хорошо подойдёт в будущем для снова регионов.",
+    "url": "https://www.mediafire.com/file/oeabd6g9q0rpmjo/SimpleSandbox2_1.9.66_mod_arm7bistmenu.apk/file",
+    "img": "https://i.postimg.cc/xd19bWW0/photo-2027-01-01-19-17-58.jpg",
+    "updated": "2027-01-01 19:18"
   }
 ]
